@@ -88,6 +88,22 @@ small {
     color: #69707d;
 }
 
+.disclaimer {
+    position: fixed;
+    left: 16px;
+    bottom: 12px;
+    margin: 0;
+    font-size: clamp(11px, 2.5vw, 14px);
+    font-style: italic;
+    color: #69707d;
+}
+
+@media (max-width: 768px) {
+    .disclaimer {
+        display: none;
+    }
+}
+
 .enigme {
     padding: 24px 16px;
 }
