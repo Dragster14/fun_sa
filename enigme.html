@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="robots" content="noindex, nofollow">
+        <link rel="stylesheet" href="style.css">
+        <title>Fun SA - Elastic</title>
+    </head>
+
+    <body>
+        <div class="logo">
+            <img src="logo3.jpg" alt="Logo">
+        </div>
+
+        <h1>Bienvenue dans Elastic</h1>
+
+        <p class="compteur" id="compteur">Énigmes résolues : 0 / 5</p>
+
+        <div id="enigmes"></div>
+
+        <script>
+            const ENIGMES = [
+                { question: "Je n'ai ni nom ni visage pour Camille, juste un identifiant qui commence par une lettre et se termine par 4, 5 ou 6 chiffres. Qui suis-je ?", reponses: ["7605", "f7605"], succes: "Exact ! Pour CAB, je suis uniquement F7605. Pour vous, j'espère un peu plus." },
+                { question: "Sur le plateau, on murmure qu'il y a un Batman et un Robin. Votre humble serviteur, c'est celui qui écrit cette énigme. Batman, lui, est particulièrement frileux en bout de salle. Qui est-il ?", reponses: ["romuald", "romu"], succes: "Exact, c'est Romuald. Batman n'a pas besoin de cape mais juste d'un badge et d'une doudoune." },
+                { question: "Manger, manger, manger, manger, manger, manger, manger, manger, manger, manger, manger, manger, manger, manger, manger, manger, manger, manger, manger... Qui suis-je ?", reponses: ["peggy"], succes: "Bravo ! Mais pas de sucre dans son thé !" },
+                { question: "Le matin je cours, le soir je cours, la semaine je cours, à l'année je cours, Niort, Poitiers, Paris, New York, Ibiza, Copenhague, Poil... Qui suis-je ?", reponses: ["fabien", "fab", "yo", "yoann", "thomas"], succes: "Pas de mauvaise réponse mais bien 3 coureurs : Fabien, Yoann & Thomas. Pour info, la commune de Poil (58170) existe bien ;)" },
+                { question: "Moi, je m'en vais, mais toi, tu restes. Je suis fait de femmes et d'hommes de tout univers, dirigé par une femme et 9 managers, et vous portez le rouge et le blanc. Qui suis-je ?", reponses: ["le service a", "service a", "sa", "s.a"] }
+            ];
+
+            const conteneur = document.getElementById("enigmes");
+            const compteur = document.getElementById("compteur");
+
+            const nettoyer = (t) =>
+                t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+
+            function afficherEnigme(i) {
+                const carte = document.createElement("div");
+                carte.className = "carte enigme";
+                carte.innerHTML = `
+                    <span class="badge">Énigme ${i + 1} / ${ENIGMES.length}</span>
+                    <p class="question"></p>
+                    <form class="formulaire">
+                        <input class="reponse" type="text" placeholder="Ta réponse" autocomplete="off">
+                        <button type="submit">Valider</button>
+                    </form>
+                    <p class="resultat"></p>
+                `;
+                carte.querySelector(".question").textContent = ENIGMES[i].question;
+                conteneur.appendChild(carte);
+
+                const champ = carte.querySelector(".reponse");
+                const bouton = carte.querySelector("button");
+                const resultat = carte.querySelector(".resultat");
+
+                carte.querySelector(".formulaire").addEventListener("submit", (e) => {
+                    e.preventDefault();
+                    const ok = ENIGMES[i].reponses.includes(nettoyer(champ.value));
+
+                    if (!ok) {
+                        resultat.textContent = "Raté, réessaie.";
+                        resultat.style.color = "#e00000";
+                        return;
+                    }
+
+                    resultat.textContent = ENIGMES[i].succes || "Bravo, bien joué le SA !";
+                    resultat.style.color = "#0a8f4e";
+                    champ.disabled = true;
+                    bouton.disabled = true;
+                    carte.classList.add("resolue");
+                    compteur.textContent = `Énigmes résolues : ${i + 1} / ${ENIGMES.length}`;
+
+                    if (i + 1 < ENIGMES.length) {
+                        afficherEnigme(i + 1);
+                    } else {
+                        afficherFin();
+                    }
+                });
+
+                carte.scrollIntoView({ behavior: "smooth", block: "center" });
+                if (i > 0) champ.focus({ preventScroll: true });
+            }
+
+            function afficherFin() {
+                const fin = document.createElement("div");
+                fin.className = "carte enigme fin";
+                fin.innerHTML = `
+                    <p class="question">🎉 Les 5 énigmes sont résolues !<br />Merci pour ces 3 mois, service A !</p>
+                    <p class="signature">RJO_RoRo_Robinou_Pépito_F7605</p>
+                    <a class="bonus" href="rockerboy.jpg" target="_blank" rel="noopener">Bonus</a>
+                `;
+                conteneur.appendChild(fin);
+                fin.scrollIntoView({ behavior: "smooth", block: "center" });
+            }
+
+            afficherEnigme(0);
+        </script>
+    </body>
+</html>

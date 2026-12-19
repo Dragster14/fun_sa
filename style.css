@@ -1,0 +1,196 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(24px, 6vw, 40px);
+    padding: 16px 16px 30vh; /* le 12vh remonte tout le bloc */
+    font-family: Inter, -apple-system, Arial, sans-serif;
+    color: #1a1c21;
+    -webkit-text-size-adjust: 100%;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: #fafbfd url("fond.jpg") center / cover no-repeat;
+}
+
+.rouge {
+    color: #e00000;
+}
+
+h1 {
+    margin: 0;
+    font-size: clamp(24px, 7vw, 40px);
+    text-align: center;
+    line-height: 1.2;
+    margin-bottom: 50px;
+}
+
+.carte {
+    width: 100%;
+    max-width: 594px;
+    background: #fff;
+    border-radius: 6px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+    overflow: hidden;
+}
+
+.option {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-height: 64px; /* zone tactile confortable */
+    padding: 16px;
+    text-decoration: none;
+    color: inherit;
+    font-size: clamp(16px, 4.5vw, 24px);
+    font-weight: 600;
+    border-bottom: 1px solid #d3dae6;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.option:last-child {
+    border-bottom: none;
+}
+
+.option:active {
+    background: #f5f7fa; /* retour visuel au toucher */
+}
+
+.icone {
+    flex-shrink: 0;
+    width: 60px;
+    height: 60px;
+    object-fit: cover; /* évite de déformer l'image si elle n'est pas carrée */
+}
+
+.texte {
+    min-width: 0;
+    overflow-wrap: anywhere; /* évite tout débordement du texte */
+    padding: 10px;
+}
+
+small {
+    display: block;
+    margin-top: 4px;
+    font-size: clamp(13px, 3.6vw, 18px);
+    font-weight: 400;
+    color: #69707d;
+}
+
+.enigme {
+    padding: 24px 16px;
+}
+
+.question {
+    margin: 0 0 24px;
+    font-size: clamp(18px, 5vw, 24px);
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+#enigmes {
+    width: 100%;
+    max-width: 594px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.compteur {
+    margin: 0;
+    font-weight: 600;
+    color: #69707d;
+}
+
+.badge {
+    display: inline-block;
+    margin-bottom: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #0b64dd;
+}
+
+.formulaire {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.reponse {
+    flex: 1 1 200px;
+    min-width: 0;
+    padding: 12px;
+    font-size: 16px;
+    border: 1px solid #d3dae6;
+    border-radius: 6px;
+}
+
+.formulaire button,
+.bonus {
+    padding: 12px 20px;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    color: #000;
+    background: #fff;
+    border: 1px solid #000;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.formulaire button:disabled,
+.reponse:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+.carte.resolue {
+    border-left: 4px solid #0a8f4e;
+}
+
+.signature {
+    margin: 0;
+    font-size: 16px;
+    font-style: italic;
+    color: #69707d;
+}
+
+.bonus {
+    display: inline-block;
+    margin-top: 16px;
+}
+
+.formulaire button:active,
+.bonus:active {
+    background: #f0f0f0; /* retour visuel au toucher */
+}
+
+.photo-bonus {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-top: 16px;
+    border-radius: 6px;
+}
+
+@media (min-width: 900px) {
+    .carte,
+    #enigmes {
+        max-width: 700px;
+    }
+
+    h1 {
+        font-size: 44px;
+    }
+}
