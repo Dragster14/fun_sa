@@ -8,16 +8,18 @@
         <title>Fun SA - Elastic</title>
     </head>
 
-    <body>
-        <div class="logo">
-            <img src="logo3.jpg" alt="Logo">
-        </div>
+    <body class="page">
+        <main class="contenu">
+            <div class="logo">
+                <img src="logo3.jpg" alt="Logo">
+            </div>
 
-        <h1>Bienvenue dans Elastic</h1>
+            <h1>Bienvenue dans Elastic</h1>
 
-        <p class="compteur" id="compteur">Énigmes résolues : 0 / 5</p>
+            <p class="compteur" id="compteur">Énigmes résolues : 0 / 5</p>
 
-        <div id="enigmes"></div>
+            <div id="enigmes"></div>
+        </main>
 
         <script>
             const ENIGMES = [
@@ -85,7 +87,7 @@
                 const fin = document.createElement("div");
                 fin.className = "carte enigme fin";
                 fin.innerHTML = `
-                    <p class="question">🎉 Les 5 énigmes sont résolues !<br />Merci pour ces 3 mois, service A !</p>
+                    <p class="question">🎉 Les 5 énigmes sont résolues !<br />Merci à toute l'équipe pour ces 3 mois ! 😊</p>
                     <p class="signature">RJO_RoRo_Robinou_Pépito_F7605</p>
                     <a class="bonus" href="rockerboy.jpg" target="_blank" rel="noopener">Bonus</a>
                 `;
@@ -95,5 +97,6 @@
 
             afficherEnigme(0);
         </script>
+        <small class="disclaimer">Copie à caractère humoristique.</small>
     </body>
 </html>
