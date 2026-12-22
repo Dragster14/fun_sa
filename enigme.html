@@ -16,7 +16,7 @@
 
             <h1>Bienvenue dans Elastic</h1>
 
-            <p class="compteur" id="compteur">Énigmes résolues : 0 / 5</p>
+            <p class="compteur" id="compteur">Énigmes résolues : 0 / 11</p>
 
             <div id="enigmes"></div>
         </main>
@@ -26,8 +26,14 @@
                 { question: "Je n'ai ni nom ni visage pour Camille, juste un identifiant qui commence par une lettre et se termine par 4, 5 ou 6 chiffres. Qui suis-je ?", reponses: ["7605", "f7605"], succes: "Exact ! Pour CAB, je suis uniquement F7605. Pour vous, j'espère un peu plus." },
                 { question: "Sur le plateau, on murmure qu'il y a un Batman et un Robin. Votre humble serviteur, c'est celui qui écrit cette énigme. Batman, lui, est particulièrement frileux en bout de salle. Qui est-il ?", reponses: ["romuald", "romu"], succes: "Exact, c'est Romuald. Batman n'a pas besoin de cape mais juste d'un badge et d'une doudoune." },
                 { question: "Manger, manger, manger, manger, manger, manger, manger, manger, manger, manger, manger, manger, manger, manger, manger, manger, manger, manger, manger... Qui suis-je ?", reponses: ["peggy"], succes: "Bravo ! Mais pas de sucre dans son thé !" },
-                { question: "Le matin, je cours. Le soir, je cours. La semaine, je cours. Toute l'année, je cours : Niort, Poitiers, Paris, New York, Ibiza, Copenhague… et même à Poil ! Qui suis-je ?", reponses: ["fabien", "fab", "yo", "yoann", "thomas"], succes: "Pas de mauvaise réponse mais bien 3 coureurs : Fabien, Yoann & Thomas. Pour info, la commune de Poil (58170) existe bien ;)" },
-                { question: "Moi, je m'en vais, mais toi, tu restes. Je suis fait de femmes et d'hommes de tout univers, dirigé par une femme et 9 managers, et vous portez le rouge et le blanc. Qui suis-je ?", reponses: ["le service a", "service a", "sa", "s.a"] }
+                { question: "Le matin, je cours. Le soir, je cours. La semaine, je cours. Toute l'année, je cours : Niort, Poitiers, Paris, New York, Ibiza, Copenhague… et même à Poil ! Qui suis-je ?", reponses: ["fabien", "fab", "yo", "yoann"], succes: "Pas de mauvaise réponse mais bien 2 coureurs : Fabien & Yoann. Pour info, la commune de Poil (58170) existe bien ;)" },
+                { question: "I have crossed the Channel more times than I can count, and I never get tired of tea and rain. Every four years I follow a race across the Atlantic, from Saint-Malo to the sun, where sailors fight alone against the waves for rum. Who am I?", reponses: ["celine"], succes: "Exactly! Land ahoy, and a toast with a glass of rum!" },
+                { question: "J'ai 30 minutes d'avance pourtant j'ai 10 minutes de retard. Qui suis-je ?", reponses: ["camille"], succes: "Exactement, appelez-moi Camille ou Waze, c'est tout pareil !" },
+                { question: "Pour le SA, je ne suis que trois lettres, et pourtant il m'en manque une. Robin, lui, me connaît en entier. Qui suis-je ?", reponses: ["kbes", "karine"], succes: "Exact ! Pour le SA, c'est KBE (Katia B.) alors qu'en réalité je suis l'unique KBES (Karine B.) !" },
+                { question: "Là où va Batman, je suis déjà arrivée. Là où je suis, Batman n'est jamais loin. Qui suis-je ?", reponses: ["sandrine"], succes: "Exact ! C'est Sandrine, la seule à connaître tous les secrets de Batman." },
+                { question: "Bientôt, ma super C3 aura une fourrure sur le volant et des néons partout. Le plateau tremblera quand j'entrerai dans le sous-sol. Qui suis-je ?", reponses: ["thomas"], succes: "Exact ! Direction le garage pour les néons, et attention aux dés qui pendent au rétroviseur." },
+                { question: "Quand je parle, on m'entend. Quand je ne parle pas, on ne m'entend pas. Mais quand je ris, même au niveau -6, tout le monde me reconnaît. Qui suis-je ?", reponses: ["evelyne"], succes: "Exact ! Pas besoin d'ouvrir la porte pour reconnaître notre Evelyne !" },
+                { question: "Moi, je m'en vais, mais toi, tu restes. Je suis fait de femmes et d'hommes de tout univers, dirigé par une femme et 9 managers, et je porte le rouge et le blanc. Qui suis-je ?", reponses: ["le service a", "service a", "sa", "s.a"] }
             ];
 
             const conteneur = document.getElementById("enigmes");
@@ -87,7 +93,7 @@
                 const fin = document.createElement("div");
                 fin.className = "carte enigme fin";
                 fin.innerHTML = `
-                    <p class="question">🎉 Les 5 énigmes sont résolues !<br />Merci à toute l'équipe pour ces 3 mois ! 😊</p>
+                    <p class="question">🎉 Les ${ENIGMES.length} énigmes sont résolues !<br />Merci à toute l'équipe pour ces 3 mois ! 😊</p>
                     <p class="signature">RJO_RoRo_Robinou_Pépito_F7605</p>
                     <a class="bonus" href="rockerboy.jpg" target="_blank" rel="noopener">Bonus</a>
                 `;
@@ -96,6 +102,16 @@
             }
 
             afficherEnigme(0);
+
+            // Mode test : ouvrir la page avec ?test à la fin de l'adresse
+            if (new URLSearchParams(location.search).has("test")) {
+                for (let i = 0; i < ENIGMES.length; i++) {
+                    const carte = conteneur.querySelectorAll(".enigme")[i];
+                    carte.querySelector(".reponse").value = ENIGMES[i].reponses[0];
+                    carte.querySelector(".formulaire")
+                        .dispatchEvent(new Event("submit", { cancelable: true }));
+                }
+            }
         </script>
         <small class="disclaimer">Copie à caractère humoristique.</small>
     </body>
